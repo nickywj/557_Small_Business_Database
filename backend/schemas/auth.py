@@ -49,8 +49,7 @@ class UserPublic(BaseModel):
     first_name: str
     last_name: str
     email: str
-    user_role: Literal["Employee", "Manager", "Owner"]
-    account_status: Literal["Pending", "Active", "Inactive"]
+    role: Literal["employee", "manager", "owner"]
 
 
 class TokenResponse(BaseModel):
