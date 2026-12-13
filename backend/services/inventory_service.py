@@ -1,7 +1,9 @@
-from sqlalchemy import func
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+
 from models.inventory_batch import InventoryBatch
 from models.product import Product
+from schemas.inventory import InventorySearchResult
 
 
 def get_inventory(db: Session, sku: str | None = None):
@@ -17,11 +19,6 @@ def get_inventory(db: Session, sku: str | None = None):
         query = query.filter(Product.sku == sku)
 
     return (query.group_by(Product.product_id, Product.sku, Product.product_name, Product.unit, Product.minimum_quantity,).order_by(Product.product_name).all())
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
-
-from models.inventory import InventoryBatch, Product
-from schemas.inventory import InventorySearchResult
 
 
 def search_inventory(db: Session, query: str, limit: int = 10) -> list[InventorySearchResult]:
@@ -36,7 +33,7 @@ def search_inventory(db: Session, query: str, limit: int = 10) -> list[Inventory
     stmt = (
         select(Product.product_id, Product.product_name, Product.unit, total)
         .outerjoin(InventoryBatch, InventoryBatch.product_id == Product.product_id)
-        .where(Product.is_active == 1)
+        .where(Product.is_active.is_(True))
         # autoescape makes % and _ in the user's text literal
         .where(Product.product_name.icontains(query, autoescape=True))
         .group_by(Product.product_id, Product.product_name, Product.unit)

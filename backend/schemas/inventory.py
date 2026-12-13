@@ -9,7 +9,6 @@ class InventoryItem(BaseModel):
     unit: str
     quantity: float
     minimum_quantity: float
-from pydantic import BaseModel
 
 
 class InventorySearchResult(BaseModel):

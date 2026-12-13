@@ -6,8 +6,13 @@ import AppHeader from "../components/dashboard/AppHeader";
 import InventorySearch from "../components/dashboard/InventorySearch";
 import SideMenu from "../components/dashboard/SideMenu";
 import { useAuth } from "../contexts/AuthContext";
+import type { ScreenName } from "../types/navigation";
 
-export default function DashboardScreen() {
+interface Props {
+    onNavigate: (screen: ScreenName) => void;
+}
+
+export default function DashboardScreen({ onNavigate }: Props) {
     const { logout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -46,7 +51,12 @@ export default function DashboardScreen() {
             </ScrollView>
 
             {/* Rendered last so it draws on top of everything else. */}
-            <SideMenu visible={menuOpen} onClose={closeMenu} />
+            <SideMenu
+                visible={menuOpen}
+                onClose={closeMenu}
+                currentScreen="dashboard"
+                onNavigate={onNavigate}
+            />
         </View>
     );
 }

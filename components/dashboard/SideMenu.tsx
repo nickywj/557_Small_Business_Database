@@ -10,12 +10,36 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useAuth } from "../../contexts/AuthContext";
+import type { ScreenName } from "../../types/navigation";
+import { isManager } from "../../utils/roles";
+
 interface Props {
     visible: boolean;
     onClose: () => void;
+    currentScreen?: ScreenName;
+    onNavigate?: (screen: ScreenName) => void;
 }
 
-export default function SideMenu({ visible, onClose }: Props) {
+interface MenuLink {
+    screen: ScreenName;
+    label: string;
+    managerOnly?: boolean;
+}
+
+const LINKS: MenuLink[] = [
+    { screen: "dashboard", label: "Dashboard" },
+    { screen: "processDelivery", label: "Process Delivery", managerOnly: true },
+];
+
+export default function SideMenu({
+    visible,
+    onClose,
+    currentScreen = "dashboard",
+    onNavigate,
+}: Props) {
+    const { user } = useAuth();
+    const links = LINKS.filter((link) => !link.managerOnly || isManager(user));
     const { width } = useWindowDimensions();
     const insets = useSafeAreaInsets();
     const menuWidth = Math.min(width * 0.8, 320);
@@ -93,7 +117,33 @@ export default function SideMenu({ visible, onClose }: Props) {
                     </Pressable>
                 </View>
 
-                {/* Navigation links will be added here later. */}
+                <View style={styles.links}>
+                    {links.map((link) => {
+                        const active = link.screen === currentScreen;
+                        return (
+                            <Pressable
+                                key={link.screen}
+                                onPress={() => {
+                                    onClose();
+                                    if (!active) onNavigate?.(link.screen);
+                                }}
+                                style={({ pressed }) => [
+                                    styles.link,
+                                    active && styles.linkActive,
+                                    pressed && styles.linkPressed,
+                                ]}
+                                accessibilityRole="button"
+                                accessibilityState={{ selected: active }}
+                            >
+                                <Text
+                                    style={[styles.linkText, active && styles.linkTextActive]}
+                                >
+                                    {link.label}
+                                </Text>
+                            </Pressable>
+                        );
+                    })}
+                </View>
             </Animated.View>
         </View>
     );
@@ -131,5 +181,28 @@ const styles = StyleSheet.create({
     closeArrow: {
         fontSize: 26,
         color: "#203047",
+    },
+    links: {
+        paddingHorizontal: 12,
+        gap: 4,
+    },
+    link: {
+        paddingVertical: 14,
+        paddingHorizontal: 12,
+        borderRadius: 10,
+    },
+    linkActive: {
+        backgroundColor: "#EAF0FA",
+    },
+    linkPressed: {
+        backgroundColor: "#F3F5F7",
+    },
+    linkText: {
+        fontSize: 17,
+        color: "#203047",
+    },
+    linkTextActive: {
+        color: "#2457A7",
+        fontWeight: "700",
     },
 });

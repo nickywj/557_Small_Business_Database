@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
@@ -6,11 +6,20 @@ import { StatusBar } from "expo-status-bar";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import DashboardScreen from "./screens/DashboardScreen";
 import LoginScreen from "./screens/LoginScreen";
+import ProcessDeliveryScreen from "./screens/ProcessDeliveryScreen";
 import RegisterScreen from "./screens/RegisterScreen";
+import type { ScreenName } from "./types/navigation";
+import { isManager } from "./utils/roles";
 
 function AppContent() {
   const { user, loading } = useAuth();
   const [showRegister, setShowRegister] = useState(false);
+  const [screen, setScreen] = useState<ScreenName>("dashboard");
+
+  // Always land on the dashboard after logging in again.
+  useEffect(() => {
+    if (!user) setScreen("dashboard");
+  }, [user]);
 
   if (loading) {
     return (
@@ -22,7 +31,11 @@ function AppContent() {
   }
 
   if (user) {
-    return <DashboardScreen />;
+    // Manager/owner-only screens fall back to the dashboard for employees.
+    if (screen === "processDelivery" && isManager(user)) {
+      return <ProcessDeliveryScreen onNavigate={setScreen} />;
+    }
+    return <DashboardScreen onNavigate={setScreen} />;
   }
 
   return showRegister ? (
