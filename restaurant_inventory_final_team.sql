@@ -279,7 +279,7 @@ CREATE TABLE `reorderrequest` (
   CONSTRAINT `reorderrequest_ibfk_2` FOREIGN KEY (`requested_by`) REFERENCES `users` (`user_id`) ON UPDATE CASCADE,
   CONSTRAINT `reorderrequest_ibfk_3` FOREIGN KEY (`approved_by`) REFERENCES `users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `chk_request_status` CHECK ((`request_status` in (_utf8mb4'Pending',_utf8mb4'Approved',_utf8mb4'Rejected'))),
-  CONSTRAINT `reorderrequest_chk_1` CHECK ((`quantity_requested` > 0))
+  CONSTRAINT `reorderrequest_chk_1` CHECK ((`quantity_requested` >= 0))
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
