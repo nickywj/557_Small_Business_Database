@@ -4,16 +4,18 @@ import { StatusBar } from "expo-status-bar";
 
 import AppHeader from "../components/dashboard/AppHeader";
 import InventorySearch from "../components/dashboard/InventorySearch";
+import InventoryUpdateRequests from "../components/dashboard/InventoryUpdateRequests";
 import SideMenu from "../components/dashboard/SideMenu";
 import { useAuth } from "../contexts/AuthContext";
 import type { ScreenName } from "../types/navigation";
+import { isManager } from "../utils/roles";
 
 interface Props {
     onNavigate: (screen: ScreenName) => void;
 }
 
 export default function DashboardScreen({ onNavigate }: Props) {
-    const { logout } = useAuth();
+    const { logout, user } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const openMenu = useCallback(() => setMenuOpen(true), []);
@@ -29,7 +31,13 @@ export default function DashboardScreen({ onNavigate }: Props) {
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
             >
+                {/* Search always sits first, right under the app banner. */}
                 <InventorySearch />
+
+                {/* Managers/owners review employees' inventory updates next. */}
+                {isManager(user) && (
+                    <InventoryUpdateRequests onViewLowStock={() => onNavigate("lowStock")} />
+                )}
 
                 {/* Placeholder for features we build later. */}
                 <View style={styles.featuresArea}>
