@@ -1,0 +1,135 @@
+import { useEffect, useRef, useState } from "react";
+import {
+    Animated,
+    BackHandler,
+    Pressable,
+    StyleSheet,
+    Text,
+    useWindowDimensions,
+    View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+interface Props {
+    visible: boolean;
+    onClose: () => void;
+}
+
+export default function SideMenu({ visible, onClose }: Props) {
+    const { width } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
+    const menuWidth = Math.min(width * 0.8, 320);
+
+    const progress = useRef(new Animated.Value(0)).current; // 0 closed, 1 open
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        if (visible) {
+            setMounted(true);
+        }
+
+        Animated.timing(progress, {
+            toValue: visible ? 1 : 0,
+            duration: 220,
+            useNativeDriver: true,
+        }).start(({ finished }) => {
+            if (finished && !visible) {
+                setMounted(false); // unmount once the close animation ends
+            }
+        });
+    }, [visible, progress]);
+
+    // Android hardware back button closes the menu first.
+    useEffect(() => {
+        if (!visible) return;
+
+        const subscription = BackHandler.addEventListener(
+            "hardwareBackPress",
+            () => {
+                onClose();
+                return true;
+            }
+        );
+
+        return () => subscription.remove();
+    }, [visible, onClose]);
+
+    if (!mounted) return null;
+
+    const translateX = progress.interpolate({
+        inputRange: [0, 1],
+        outputRange: [-menuWidth, 0],
+    });
+
+    return (
+        <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
+            <Animated.View style={[styles.backdrop, { opacity: progress }]}>
+                <Pressable
+                    style={StyleSheet.absoluteFill}
+                    onPress={onClose}
+                    accessibilityLabel="Close navigation menu"
+                />
+            </Animated.View>
+
+            <Animated.View
+                style={[
+                    styles.menu,
+                    {
+                        width: menuWidth,
+                        paddingTop: insets.top + 8,
+                        transform: [{ translateX }],
+                    },
+                ]}
+            >
+                <View style={styles.menuHeader}>
+                    <Pressable
+                        onPress={onClose}
+                        style={styles.closeButton}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel="Close navigation menu"
+                    >
+                        <Text style={styles.closeArrow}>←</Text>
+                    </Pressable>
+                </View>
+
+                {/* Navigation links will be added here later. */}
+            </Animated.View>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    backdrop: {
+        ...StyleSheet.absoluteFill,
+        backgroundColor: "rgba(0, 0, 0, 0.4)",
+    },
+    menu: {
+        position: "absolute",
+        top: 0,
+        bottom: 0,
+        left: 0,
+        backgroundColor: "#FFFFFF",
+        shadowColor: "#000000",
+        shadowOpacity: 0.25,
+        shadowRadius: 8,
+        shadowOffset: { width: 2, height: 0 },
+        elevation: 16,
+    },
+    menuHeader: {
+        flexDirection: "row",
+        justifyContent: "flex-end",
+        paddingHorizontal: 12,
+        paddingBottom: 8,
+    },
+    closeButton: {
+        width: 40,
+        height: 40,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    closeArrow: {
+        fontSize: 26,
+        color: "#203047",
+    },
+});
