@@ -19,3 +19,6 @@ class ReorderRequestDetails(BaseModel):
     request_status: str
     approved_by: int | None
     reviewed_at: datetime | None
+
+class ReorderRequestApprove(BaseModel):
+    supplier_id: int = Field(gt=0)
