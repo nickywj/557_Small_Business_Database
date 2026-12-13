@@ -29,7 +29,9 @@ interface MenuLink {
 
 const LINKS: MenuLink[] = [
     { screen: "dashboard", label: "Dashboard" },
+    { screen: "updateInventory", label: "Update Inventory" },
     { screen: "processDelivery", label: "Process Delivery", managerOnly: true },
+    { screen: "lowStock", label: "Low Stock Items", managerOnly: true },
 ];
 
 export default function SideMenu({

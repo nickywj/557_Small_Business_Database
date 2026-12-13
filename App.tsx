@@ -6,9 +6,11 @@ import { StatusBar } from "expo-status-bar";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import DashboardScreen from "./screens/DashboardScreen";
 import LoginScreen from "./screens/LoginScreen";
+import LowStockScreen from "./screens/LowStockScreen";
 import ProcessDeliveryScreen from "./screens/ProcessDeliveryScreen";
 import RegisterScreen from "./screens/RegisterScreen";
-import type { ScreenName } from "./types/navigation";
+import UpdateInventoryScreen from "./screens/UpdateInventoryScreen";
+import { MANAGER_ONLY_SCREENS, type ScreenName } from "./types/navigation";
 import { isManager } from "./utils/roles";
 
 function AppContent() {
@@ -32,10 +34,17 @@ function AppContent() {
 
   if (user) {
     // Manager/owner-only screens fall back to the dashboard for employees.
-    if (screen === "processDelivery" && isManager(user)) {
-      return <ProcessDeliveryScreen onNavigate={setScreen} />;
+    const allowed = isManager(user) || !MANAGER_ONLY_SCREENS.includes(screen);
+    switch (allowed ? screen : "dashboard") {
+      case "updateInventory":
+        return <UpdateInventoryScreen onNavigate={setScreen} />;
+      case "processDelivery":
+        return <ProcessDeliveryScreen onNavigate={setScreen} />;
+      case "lowStock":
+        return <LowStockScreen onNavigate={setScreen} />;
+      default:
+        return <DashboardScreen onNavigate={setScreen} />;
     }
-    return <DashboardScreen onNavigate={setScreen} />;
   }
 
   return showRegister ? (

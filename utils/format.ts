@@ -41,6 +41,11 @@ export function formatQuantity(quantity: number, unit: string): string {
     return `${Number(quantity.toFixed(2))} ${unit}`;
 }
 
+// Like formatQuantity, but 0 reads as "Out of stock".
+export function formatStockLevel(quantity: number, unit: string): string {
+    return quantity === 0 ? "Out of stock" : formatQuantity(quantity, unit);
+}
+
 export function formatMoney(amount: number): string {
     return `$${amount.toFixed(2)}`;
 }
