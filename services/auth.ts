@@ -32,12 +32,19 @@ export async function login(
     return result.user;
 }
 
-export async function getCurrentUser(): Promise<User> {
+// NEW: other services (inventory, waste, ...) use this to authenticate calls.
+export async function getToken(): Promise<string> {
     const token = await SecureStore.getItemAsync(TOKEN_KEY);
 
     if (!token) {
         throw new Error("No saved login session.");
     }
+
+    return token;
+}
+
+export async function getCurrentUser(): Promise<User> {
+    const token = await getToken();
 
     return apiRequest<User>("/auth/me", {}, token);
 }
