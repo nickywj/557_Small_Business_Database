@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from routers.auth import router as auth_router
+from routers.inventory import router as inventory_router
+from routers.reorder_request import router as reorder_request_router
 
 app = FastAPI(
     title="Restaurant Inventory API",
@@ -12,7 +14,8 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
-
+app.include_router(inventory_router)
+app.include_router(reorder_request_router)
 
 @app.get("/")
 def root():
