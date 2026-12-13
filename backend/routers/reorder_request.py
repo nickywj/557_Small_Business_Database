@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
 from database import get_db
-from routers.auth import get_current_user
+from routers.auth import get_current_user, manager_check
 from schemas.auth import UserPublic
 from schemas.reorder_request import ReorderRequestCreate, ReorderRequestDetails, ReorderRequestApprove
 from services import reorder_request_service as svc
@@ -24,10 +24,6 @@ def create_reorder_request(
     current_user: UserPublic = Depends(get_current_user),
 ):
     return svc.create_reorder_request(db, data, int(current_user.id))
-
-def manager_check(current_user: UserPublic):
-    if current_user.role != "manager":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User does not have manager permissions")
 
 @router.patch("/{request_id}/approve", response_model=ReorderRequestDetails)
 def approve_reorder_request(

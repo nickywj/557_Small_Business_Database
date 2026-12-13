@@ -40,3 +40,7 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserPublic)
 def me(user: UserPublic = Depends(get_current_user)):
     return user
+
+def manager_check(current_user: UserPublic):
+    if current_user.role != "manager":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User does not have manager permissions")
