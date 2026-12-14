@@ -8,6 +8,7 @@ from routers.auth import router as auth_router
 from routers.deliveries import router as deliveries_router
 from routers.inventory import router as inventory_router
 from routers.inventory_update_requests import router as inventory_update_requests_router
+from routers.products import router as products_router
 
 app = FastAPI(
     title="Restaurant Inventory API",
@@ -19,6 +20,7 @@ app.include_router(auth_router)
 app.include_router(inventory_router)
 app.include_router(inventory_update_requests_router)
 app.include_router(deliveries_router)
+app.include_router(products_router)
 
 
 @app.get("/")
