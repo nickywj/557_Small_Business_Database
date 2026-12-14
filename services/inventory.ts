@@ -1,6 +1,6 @@
 import { apiRequest } from "./api";
 import { getToken } from "./auth";
-import type { InventorySearchResult } from "../types/inventory";
+import type { InventorySearchResult, OutOfStockItem } from "../types/inventory";
 
 export async function searchInventory(
     query: string
@@ -12,4 +12,10 @@ export async function searchInventory(
         {},
         token
     );
+}
+
+export async function getOutOfStockItems(): Promise<OutOfStockItem[]> {
+    const token = await getToken();
+
+    return apiRequest<OutOfStockItem[]>("/inventory/out-of-stock", {}, token);
 }

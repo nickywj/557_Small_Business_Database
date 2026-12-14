@@ -5,7 +5,7 @@ from database import get_db
 from routers.auth import get_current_user  # move to core/dependencies.py later
 from schemas.auth import UserPublic
 from core.dependencies import require_manager
-from schemas.inventory import InventoryItem, InventorySearchResult
+from schemas.inventory import InventoryItem, InventorySearchResult, OutOfStockItem
 from schemas.inventory_update import InventoryUpdateResult, InventoryUpdateSubmit, LowStockItem
 from services import inventory_service as svc
 from services import inventory_update_service as update_svc
@@ -29,6 +29,14 @@ def search_inventory(
     _user: UserPublic = Depends(get_current_user),  # any logged-in role
 ):
     return svc.search_inventory(db, q)
+
+
+@router.get("/out-of-stock", response_model=list[OutOfStockItem])
+def out_of_stock(
+    db: Session = Depends(get_db),
+    _user: UserPublic = Depends(get_current_user),  # any logged-in role
+):
+    return svc.list_out_of_stock(db)
 
 
 @router.post("/updates", response_model=InventoryUpdateResult)
