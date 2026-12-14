@@ -30,8 +30,10 @@ interface MenuLink {
 const LINKS: MenuLink[] = [
     { screen: "dashboard", label: "Dashboard" },
     { screen: "updateInventory", label: "Update Inventory" },
+    { screen: "enterWaste", label: "Enter Waste" },
     { screen: "processDelivery", label: "Process Delivery", managerOnly: true },
     { screen: "lowStock", label: "Low Stock Items", managerOnly: true },
+    { screen: "wasteManager", label: "Waste Manager", managerOnly: true },
 ];
 
 export default function SideMenu({
@@ -40,7 +42,7 @@ export default function SideMenu({
     currentScreen = "dashboard",
     onNavigate,
 }: Props) {
-    const { user } = useAuth();
+    const { user, logout } = useAuth();
     const links = LINKS.filter((link) => !link.managerOnly || isManager(user));
     const { width } = useWindowDimensions();
     const insets = useSafeAreaInsets();
@@ -103,6 +105,7 @@ export default function SideMenu({
                     {
                         width: menuWidth,
                         paddingTop: insets.top + 8,
+                        paddingBottom: insets.bottom + 12,
                         transform: [{ translateX }],
                     },
                 ]}
@@ -119,7 +122,7 @@ export default function SideMenu({
                     </Pressable>
                 </View>
 
-                <View style={styles.links}>
+                <View style={[styles.links, styles.flex]}>
                     {links.map((link) => {
                         const active = link.screen === currentScreen;
                         return (
@@ -145,6 +148,26 @@ export default function SideMenu({
                             </Pressable>
                         );
                     })}
+                </View>
+
+                {/* Logout lives at the bottom of the menu. */}
+                <View style={styles.footer}>
+                    {user && (
+                        <Text style={styles.userText} numberOfLines={1}>
+                            Signed in as {user.name} ({user.role})
+                        </Text>
+                    )}
+                    <Pressable
+                        onPress={() => {
+                            onClose();
+                            void logout().catch(() => {});
+                        }}
+                        style={({ pressed }) => [styles.link, pressed && styles.linkPressed]}
+                        accessibilityRole="button"
+                        accessibilityLabel="Log out"
+                    >
+                        <Text style={styles.logoutText}>Log Out</Text>
+                    </Pressable>
                 </View>
             </Animated.View>
         </View>
@@ -183,6 +206,26 @@ const styles = StyleSheet.create({
     closeArrow: {
         fontSize: 26,
         color: "#203047",
+    },
+    flex: {
+        flex: 1,
+    },
+    footer: {
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderTopColor: "#D4DAE2",
+        paddingTop: 12,
+        paddingHorizontal: 12,
+        gap: 8,
+    },
+    userText: {
+        fontSize: 13,
+        color: "#687386",
+        paddingHorizontal: 12,
+    },
+    logoutText: {
+        fontSize: 17,
+        fontWeight: "600",
+        color: "#B3261E",
     },
     links: {
         paddingHorizontal: 12,

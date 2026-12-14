@@ -1,10 +1,11 @@
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 
 import AppHeader from "../components/dashboard/AppHeader";
 import InventorySearch from "../components/dashboard/InventorySearch";
 import InventoryUpdateRequests from "../components/dashboard/InventoryUpdateRequests";
+import OutOf from "../components/dashboard/OutOf";
 import SideMenu from "../components/dashboard/SideMenu";
 import { useAuth } from "../contexts/AuthContext";
 import type { ScreenName } from "../types/navigation";
@@ -15,7 +16,7 @@ interface Props {
 }
 
 export default function DashboardScreen({ onNavigate }: Props) {
-    const { logout, user } = useAuth();
+    const { user } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
 
     const openMenu = useCallback(() => setMenuOpen(true), []);
@@ -34,9 +35,12 @@ export default function DashboardScreen({ onNavigate }: Props) {
                 {/* Search always sits first, right under the app banner. */}
                 <InventorySearch />
 
-                {/* Managers/owners review employees' inventory updates next. */}
-                {isManager(user) && (
+                {/* Managers/owners review employees' inventory updates next;
+                    employees see what is out of stock. */}
+                {isManager(user) ? (
                     <InventoryUpdateRequests onViewLowStock={() => onNavigate("lowStock")} />
+                ) : (
+                    <OutOf />
                 )}
 
                 {/* Placeholder for features we build later. */}
@@ -45,17 +49,6 @@ export default function DashboardScreen({ onNavigate }: Props) {
                         Dashboard features coming soon
                     </Text>
                 </View>
-
-                {/* TEMPORARY: the side menu is empty for now, so keep logout
-                    here until it gets a permanent home in the menu. */}
-                <Pressable
-                    style={styles.logoutButton}
-                    onPress={() => {
-                        void logout().catch(() => {});
-                    }}
-                >
-                    <Text style={styles.logoutText}>Log Out</Text>
-                </Pressable>
             </ScrollView>
 
             {/* Rendered last so it draws on top of everything else. */}
@@ -91,14 +84,5 @@ const styles = StyleSheet.create({
     featuresText: {
         fontSize: 16,
         color: "#687386",
-    },
-    logoutButton: {
-        alignItems: "center",
-        padding: 12,
-    },
-    logoutText: {
-        color: "#2457A7",
-        fontSize: 15,
-        fontWeight: "600",
     },
 });
