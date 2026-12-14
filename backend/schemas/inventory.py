@@ -1,3 +1,5 @@
+from datetime import date
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -9,6 +11,14 @@ class InventoryItem(BaseModel):
     unit: str
     quantity: float
     minimum_quantity: float
+
+
+class OutOfStockItem(BaseModel):
+    id: int
+    name: str
+    sku: str
+    unit: str
+    last_received_date: date | None  # most recent batch, if any
 
 
 class InventorySearchResult(BaseModel):

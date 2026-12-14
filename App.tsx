@@ -6,10 +6,12 @@ import { StatusBar } from "expo-status-bar";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import DashboardScreen from "./screens/DashboardScreen";
 import LoginScreen from "./screens/LoginScreen";
+import LogWasteScreen from "./screens/LogWasteScreen";
 import LowStockScreen from "./screens/LowStockScreen";
 import ProcessDeliveryScreen from "./screens/ProcessDeliveryScreen";
 import RegisterScreen from "./screens/RegisterScreen";
 import UpdateInventoryScreen from "./screens/UpdateInventoryScreen";
+import WasteManagerScreen from "./screens/WasteManagerScreen";
 import { MANAGER_ONLY_SCREENS, type ScreenName } from "./types/navigation";
 import { isManager } from "./utils/roles";
 
@@ -42,6 +44,10 @@ function AppContent() {
         return <ProcessDeliveryScreen onNavigate={setScreen} />;
       case "lowStock":
         return <LowStockScreen onNavigate={setScreen} />;
+      case "enterWaste":
+        return <LogWasteScreen onNavigate={setScreen} />;
+      case "wasteManager":
+        return <WasteManagerScreen onNavigate={setScreen} />;
       default:
         return <DashboardScreen onNavigate={setScreen} />;
     }

@@ -2,8 +2,10 @@
 export type ScreenName =
     | "dashboard"
     | "updateInventory"
+    | "enterWaste"
     | "processDelivery"
-    | "lowStock";
+    | "lowStock"
+    | "wasteManager";
 
 // Screens only managers/owners may open.
-export const MANAGER_ONLY_SCREENS: ScreenName[] = ["processDelivery", "lowStock"];
+export const MANAGER_ONLY_SCREENS: ScreenName[] = ["processDelivery", "lowStock", "wasteManager"];
