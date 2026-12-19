@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import { useInventorySearch } from "../../hooks/useInventorySearch";
+import { COLORS } from "../../theme/colors";
 
 function formatQuantity(quantity: number, unit: string): string {
     // 45.00 -> "45", 12.50 -> "12.5"
@@ -25,7 +26,7 @@ export default function InventorySearch() {
             <TextInput
                 style={styles.input}
                 placeholder="Search inventory items"
-                placeholderTextColor="#8A94A6"
+                placeholderTextColor={COLORS.placeholder}
                 value={query}
                 onChangeText={setQuery}
                 autoCapitalize="none"
@@ -37,7 +38,7 @@ export default function InventorySearch() {
             {hasQuery && (
                 <View style={styles.dropdown}>
                     {loading && results.length === 0 ? (
-                        <ActivityIndicator style={styles.status} color="#2457A7" />
+                        <ActivityIndicator style={styles.status} color={COLORS.green} />
                     ) : error ? (
                         <Text style={[styles.status, styles.errorText]}>{error}</Text>
                     ) : results.length === 0 ? (
@@ -69,20 +70,20 @@ export default function InventorySearch() {
 const styles = StyleSheet.create({
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 13,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
     dropdown: {
         marginTop: 6,
         backgroundColor: "#FFFFFF",
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
     },
     row: {
@@ -95,25 +96,25 @@ const styles = StyleSheet.create({
     },
     rowDivider: {
         borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: "#D4DAE2",
+        borderTopColor: COLORS.border,
     },
     name: {
         flex: 1,
         fontSize: 16,
-        color: "#203047",
+        color: COLORS.text,
     },
     quantity: {
         fontSize: 16,
         fontWeight: "700",
-        color: "#2457A7",
+        color: COLORS.green,
     },
     status: {
         padding: 14,
         fontSize: 15,
-        color: "#687386",
+        color: COLORS.secondaryText,
         textAlign: "center",
     },
     errorText: {
-        color: "#B3261E",
+        color: COLORS.danger,
     },
 });

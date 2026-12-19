@@ -20,6 +20,7 @@ import {
     isValidDateString,
     parseAmount,
 } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     supplierId: number | null;
@@ -148,7 +149,7 @@ export default function DeliveryItemForm({
                     <TextInput
                         style={[styles.input, errors.product && styles.inputError]}
                         placeholder="Search by item name or SKU"
-                        placeholderTextColor="#8A94A6"
+                        placeholderTextColor={COLORS.placeholder}
                         value={query}
                         onChangeText={setQuery}
                         autoCapitalize="none"
@@ -159,7 +160,7 @@ export default function DeliveryItemForm({
                     {query.trim().length > 0 && (
                         <View style={styles.dropdown}>
                             {loading && results.length === 0 ? (
-                                <ActivityIndicator style={styles.status} color="#2457A7" />
+                                <ActivityIndicator style={styles.status} color={COLORS.green} />
                             ) : error ? (
                                 <Text style={[styles.status, styles.errorText]}>{error}</Text>
                             ) : results.length === 0 ? (
@@ -203,7 +204,7 @@ export default function DeliveryItemForm({
                     <TextInput
                         style={[styles.input, errors.quantity && styles.inputError]}
                         placeholder="0"
-                        placeholderTextColor="#8A94A6"
+                        placeholderTextColor={COLORS.placeholder}
                         value={quantity}
                         onChangeText={setQuantity}
                         keyboardType="decimal-pad"
@@ -214,7 +215,7 @@ export default function DeliveryItemForm({
                     <TextInput
                         style={[styles.input, errors.unitCost && styles.inputError]}
                         placeholder="0.00"
-                        placeholderTextColor="#8A94A6"
+                        placeholderTextColor={COLORS.placeholder}
                         value={unitCost}
                         onChangeText={setUnitCost}
                         keyboardType="decimal-pad"
@@ -235,7 +236,7 @@ export default function DeliveryItemForm({
             <TextInput
                 style={[styles.input, errors.expiration && styles.inputError]}
                 placeholder="YYYY-MM-DD"
-                placeholderTextColor="#8A94A6"
+                placeholderTextColor={COLORS.placeholder}
                 value={expiration}
                 onChangeText={setExpiration}
                 autoCapitalize="none"
@@ -256,7 +257,7 @@ export default function DeliveryItemForm({
             <TextInput
                 style={[styles.input, errors.location && styles.inputError]}
                 placeholder="e.g. Walk-in cooler"
-                placeholderTextColor="#8A94A6"
+                placeholderTextColor={COLORS.placeholder}
                 value={location}
                 onChangeText={setLocation}
                 maxLength={100}
@@ -289,41 +290,41 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#2457A7",
+        borderColor: COLORS.green,
         padding: 16,
         gap: 6,
     },
     cardTitle: {
         fontSize: 17,
         fontWeight: "700",
-        color: "#203047",
+        color: COLORS.text,
         marginBottom: 4,
     },
     label: {
         fontSize: 14,
         fontWeight: "600",
-        color: "#203047",
+        color: COLORS.text,
         marginTop: 8,
     },
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
     inputError: {
-        borderColor: "#B3261E",
+        borderColor: COLORS.danger,
     },
     fieldError: {
-        color: "#B3261E",
+        color: COLORS.danger,
         fontSize: 13,
     },
     hint: {
-        color: "#687386",
+        color: COLORS.secondaryText,
         fontSize: 13,
     },
     dropdown: {
@@ -331,7 +332,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
     },
     option: {
@@ -343,36 +344,36 @@ const styles = StyleSheet.create({
     },
     optionDivider: {
         borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: "#D4DAE2",
+        borderTopColor: COLORS.border,
     },
     optionPressed: {
-        backgroundColor: "#EAF0FA",
+        backgroundColor: COLORS.greenSoft,
     },
     optionName: {
         fontSize: 16,
-        color: "#203047",
+        color: COLORS.text,
     },
     optionQty: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#2457A7",
+        color: COLORS.green,
     },
     status: {
         padding: 14,
         fontSize: 15,
-        color: "#687386",
+        color: COLORS.secondaryText,
         textAlign: "center",
     },
     errorText: {
-        color: "#B3261E",
+        color: COLORS.danger,
     },
     selected: {
         flexDirection: "row",
         alignItems: "center",
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
         paddingHorizontal: 14,
         paddingVertical: 10,
         gap: 12,
@@ -383,14 +384,14 @@ const styles = StyleSheet.create({
     selectedName: {
         fontSize: 16,
         fontWeight: "600",
-        color: "#203047",
+        color: COLORS.text,
     },
     selectedMeta: {
         fontSize: 13,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
     link: {
-        color: "#2457A7",
+        color: COLORS.green,
         fontSize: 15,
         fontWeight: "600",
     },
@@ -409,7 +410,7 @@ const styles = StyleSheet.create({
     },
     primaryButton: {
         flex: 1,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
@@ -422,14 +423,14 @@ const styles = StyleSheet.create({
     secondaryButton: {
         flex: 1,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
         backgroundColor: "#FFFFFF",
     },
     secondaryText: {
-        color: "#203047",
+        color: COLORS.text,
         fontSize: 16,
         fontWeight: "600",
     },

@@ -22,6 +22,7 @@ import { getWaste, getWasteReporters } from "../services/waste";
 import type { ScreenName } from "../types/navigation";
 import type { WasteProductOption, WasteRecord, WasteReporter } from "../types/waste";
 import { addDays, formatMoney, formatQuantity, todayString } from "../utils/format";
+import { COLORS } from "../theme/colors";
 
 interface Props {
     onNavigate: (screen: ScreenName) => void;
@@ -221,7 +222,7 @@ export default function WasteManagerScreen({ onNavigate }: Props) {
                 {error && <Text style={styles.errorText}>{error}</Text>}
 
                 {loading && records.length === 0 ? (
-                    <ActivityIndicator color="#2457A7" style={styles.status} />
+                    <ActivityIndicator color={COLORS.green} style={styles.status} />
                 ) : !error && records.length === 0 ? (
                     <View style={styles.emptyBox}>
                         <Text style={styles.emptyText}>
@@ -262,7 +263,7 @@ export default function WasteManagerScreen({ onNavigate }: Props) {
                         accessibilityRole="button"
                     >
                         {loadingMore ? (
-                            <ActivityIndicator color="#2457A7" />
+                            <ActivityIndicator color={COLORS.green} />
                         ) : (
                             <Text style={styles.link}>Load more ({totalCount - records.length} left)</Text>
                         )}
@@ -288,10 +289,10 @@ export default function WasteManagerScreen({ onNavigate }: Props) {
 }
 
 const styles = StyleSheet.create({
-    screen: { flex: 1, backgroundColor: "#F3F5F7" },
+    screen: { flex: 1, backgroundColor: COLORS.background },
     flex: { flex: 1 },
     content: { padding: 16, gap: 12, paddingBottom: 48 },
-    title: { fontSize: 24, fontWeight: "700", color: "#203047" },
+    title: { fontSize: 24, fontWeight: "700", color: COLORS.text },
     filterRow: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
     dateButton: {
         flexDirection: "row",
@@ -299,35 +300,35 @@ const styles = StyleSheet.create({
         gap: 6,
         maxWidth: 170,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 12,
         paddingVertical: 12,
-        backgroundColor: "#FFFFFF",
+        backgroundColor: COLORS.field,
     },
-    dateButtonActive: { borderColor: "#2457A7", backgroundColor: "#EAF0FA" },
+    dateButtonActive: { borderColor: COLORS.green, backgroundColor: COLORS.greenSoft },
     calendarIcon: { fontSize: 16 },
-    dateText: { fontSize: 15, color: "#203047", flexShrink: 1 },
-    dateTextActive: { color: "#2457A7", fontWeight: "700" },
+    dateText: { fontSize: 15, color: COLORS.text, flexShrink: 1 },
+    dateTextActive: { color: COLORS.green, fontWeight: "700" },
     summaryRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-    summary: { fontSize: 15, fontWeight: "600", color: "#203047" },
-    link: { color: "#2457A7", fontSize: 15, fontWeight: "600" },
-    errorText: { color: "#B3261E", fontSize: 14 },
+    summary: { fontSize: 15, fontWeight: "600", color: COLORS.text },
+    link: { color: COLORS.green, fontSize: 15, fontWeight: "600" },
+    errorText: { color: COLORS.danger, fontSize: 14 },
     status: { paddingVertical: 24 },
     emptyBox: {
         borderRadius: 12,
         borderWidth: 1.5,
         borderStyle: "dashed",
-        borderColor: "#B8C1CE",
+        borderColor: COLORS.borderStrong,
         padding: 24,
         alignItems: "center",
     },
-    emptyText: { fontSize: 15, color: "#687386" },
+    emptyText: { fontSize: 15, color: COLORS.secondaryText },
     group: {
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
     },
     groupHeader: {
@@ -335,17 +336,17 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         paddingHorizontal: 14,
         paddingVertical: 10,
-        backgroundColor: "#F7F9FB",
+        backgroundColor: COLORS.surfaceAlt,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: "#D4DAE2",
+        borderBottomColor: COLORS.border,
     },
-    groupTitle: { fontSize: 15, fontWeight: "700", color: "#203047" },
-    groupCost: { fontSize: 15, fontWeight: "700", color: "#B3261E" },
+    groupTitle: { fontSize: 15, fontWeight: "700", color: COLORS.text },
+    groupCost: { fontSize: 15, fontWeight: "700", color: COLORS.danger },
     record: { paddingHorizontal: 14, paddingVertical: 12, gap: 2 },
-    recordDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D4DAE2" },
+    recordDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: COLORS.border },
     recordTop: { flexDirection: "row", gap: 12, alignItems: "flex-start" },
-    product: { flex: 1, fontSize: 16, fontWeight: "600", color: "#203047" },
-    qty: { fontSize: 15, fontWeight: "700", color: "#B3261E" },
-    meta: { fontSize: 13, color: "#687386" },
+    product: { flex: 1, fontSize: 16, fontWeight: "600", color: COLORS.text },
+    qty: { fontSize: 15, fontWeight: "700", color: COLORS.danger },
+    meta: { fontSize: 13, color: COLORS.secondaryText },
     moreButton: { alignItems: "center", paddingVertical: 14 },
 });

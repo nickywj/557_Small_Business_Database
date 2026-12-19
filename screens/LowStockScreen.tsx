@@ -20,6 +20,7 @@ import { getLowStockItems } from "../services/inventoryUpdates";
 import type { LowStockItem } from "../types/inventoryUpdate";
 import type { ScreenName } from "../types/navigation";
 import { formatQuantity } from "../utils/format";
+import { COLORS } from "../theme/colors";
 
 interface Props {
     onNavigate: (screen: ScreenName) => void;
@@ -84,7 +85,7 @@ export default function LowStockScreen({ onNavigate }: Props) {
                 )}
 
                 {loading && items.length === 0 ? (
-                    <ActivityIndicator color="#2457A7" style={styles.status} />
+                    <ActivityIndicator color={COLORS.green} style={styles.status} />
                 ) : !error && items.length === 0 ? (
                     <View style={styles.emptyBox}>
                         <Text style={styles.emptyText}>All items are at or above their minimum.</Text>
@@ -126,36 +127,36 @@ export default function LowStockScreen({ onNavigate }: Props) {
 }
 
 const styles = StyleSheet.create({
-    screen: { flex: 1, backgroundColor: "#F3F5F7" },
+    screen: { flex: 1, backgroundColor: COLORS.background },
     content: { padding: 16, gap: 12, paddingBottom: 48 },
-    title: { fontSize: 24, fontWeight: "700", color: "#203047" },
-    subtitle: { fontSize: 15, color: "#687386" },
+    title: { fontSize: 24, fontWeight: "700", color: COLORS.text },
+    subtitle: { fontSize: 15, color: COLORS.secondaryText },
     status: { paddingVertical: 24 },
     card: {
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 14,
         gap: 8,
     },
     row: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-    name: { flex: 1, fontSize: 16, fontWeight: "700", color: "#203047" },
-    qty: { fontSize: 16, fontWeight: "700", color: "#B3261E" },
+    name: { flex: 1, fontSize: 16, fontWeight: "700", color: COLORS.text },
+    qty: { fontSize: 16, fontWeight: "700", color: COLORS.danger },
     out: { fontSize: 14 },
-    bar: { height: 6, borderRadius: 3, backgroundColor: "#F1D9D7", overflow: "hidden" },
-    barFill: { height: 6, backgroundColor: "#B3261E" },
-    meta: { fontSize: 13, color: "#687386" },
+    bar: { height: 6, borderRadius: 3, backgroundColor: COLORS.dangerSoft, overflow: "hidden" },
+    barFill: { height: 6, backgroundColor: COLORS.danger },
+    meta: { fontSize: 13, color: COLORS.secondaryText },
     emptyBox: {
         borderRadius: 12,
         borderWidth: 1.5,
         borderStyle: "dashed",
-        borderColor: "#B8C1CE",
+        borderColor: COLORS.borderStrong,
         padding: 24,
         alignItems: "center",
     },
-    emptyText: { fontSize: 15, color: "#687386" },
+    emptyText: { fontSize: 15, color: COLORS.secondaryText },
     errorBox: { gap: 4 },
-    errorText: { color: "#B3261E", fontSize: 14 },
-    link: { color: "#2457A7", fontSize: 15, fontWeight: "600" },
+    errorText: { color: COLORS.danger, fontSize: 14 },
+    link: { color: COLORS.green, fontSize: 15, fontWeight: "600" },
 });

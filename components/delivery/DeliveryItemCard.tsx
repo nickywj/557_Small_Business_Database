@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { DraftDeliveryItem } from "../../types/delivery";
 import { formatMoney, formatQuantity } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     item: DraftDeliveryItem;
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 14,
         gap: 4,
     },
@@ -78,16 +79,16 @@ const styles = StyleSheet.create({
         flex: 1,
         fontSize: 16,
         fontWeight: "700",
-        color: "#203047",
+        color: COLORS.text,
     },
     qty: {
         fontSize: 16,
         fontWeight: "700",
-        color: "#2457A7",
+        color: COLORS.green,
     },
     meta: {
         fontSize: 14,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
     actions: {
         flexDirection: "row",
@@ -98,10 +99,10 @@ const styles = StyleSheet.create({
     action: {
         fontSize: 15,
         fontWeight: "600",
-        color: "#2457A7",
+        color: COLORS.green,
     },
     remove: {
-        color: "#B3261E",
+        color: COLORS.danger,
     },
     disabled: {
         opacity: 0.4,

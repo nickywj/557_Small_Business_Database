@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "../../contexts/AuthContext";
 import type { ScreenName } from "../../types/navigation";
 import { isManager } from "../../utils/roles";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     visible: boolean;
@@ -205,27 +206,27 @@ const styles = StyleSheet.create({
     },
     closeArrow: {
         fontSize: 26,
-        color: "#203047",
+        color: COLORS.text,
     },
     flex: {
         flex: 1,
     },
     footer: {
         borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: "#D4DAE2",
+        borderTopColor: COLORS.border,
         paddingTop: 12,
         paddingHorizontal: 12,
         gap: 8,
     },
     userText: {
         fontSize: 13,
-        color: "#687386",
+        color: COLORS.secondaryText,
         paddingHorizontal: 12,
     },
     logoutText: {
         fontSize: 17,
         fontWeight: "600",
-        color: "#B3261E",
+        color: COLORS.danger,
     },
     links: {
         paddingHorizontal: 12,
@@ -237,17 +238,17 @@ const styles = StyleSheet.create({
         borderRadius: 10,
     },
     linkActive: {
-        backgroundColor: "#EAF0FA",
+        backgroundColor: COLORS.greenSoft,
     },
     linkPressed: {
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
     },
     linkText: {
         fontSize: 17,
-        color: "#203047",
+        color: COLORS.text,
     },
     linkTextActive: {
-        color: "#2457A7",
+        color: COLORS.green,
         fontWeight: "700",
     },
 });

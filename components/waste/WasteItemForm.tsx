@@ -12,6 +12,7 @@ import {
 } from "../../types/waste";
 import { parseAmount } from "../../utils/format";
 import { convertedHint, defaultWasteUnit, wasteUnitOptions } from "../../utils/waste";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     initial?: DraftWasteItem;
@@ -66,7 +67,7 @@ export default function WasteItemForm({ initial, onSave, onCancel }: Props) {
                 <TextInput
                     style={[styles.input, styles.amount, quantityError && styles.inputError]}
                     placeholder="0"
-                    placeholderTextColor="#8A94A6"
+                    placeholderTextColor={COLORS.placeholder}
                     value={quantity}
                     onChangeText={(t) => {
                         setQuantity(t);
@@ -124,32 +125,32 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#2457A7",
+        borderColor: COLORS.green,
         padding: 16,
         gap: 6,
     },
-    cardTitle: { fontSize: 17, fontWeight: "700", color: "#203047", marginBottom: 4 },
-    label: { fontSize: 14, fontWeight: "600", color: "#203047", marginTop: 8 },
+    cardTitle: { fontSize: 17, fontWeight: "700", color: COLORS.text, marginBottom: 4 },
+    label: { fontSize: 14, fontWeight: "600", color: COLORS.text, marginTop: 8 },
     row: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
     amount: { flex: 1 },
     unit: { width: 130 },
-    inputError: { borderColor: "#B3261E" },
-    fieldError: { color: "#B3261E", fontSize: 13 },
-    hint: { color: "#687386", fontSize: 13 },
+    inputError: { borderColor: COLORS.danger },
+    fieldError: { color: COLORS.danger, fontSize: 13 },
+    hint: { color: COLORS.secondaryText, fontSize: 13 },
     actions: { flexDirection: "row", gap: 12, marginTop: 14 },
     primaryButton: {
         flex: 1,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
@@ -158,12 +159,12 @@ const styles = StyleSheet.create({
     secondaryButton: {
         flex: 1,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
         backgroundColor: "#FFFFFF",
     },
-    secondaryText: { color: "#203047", fontSize: 16, fontWeight: "600" },
+    secondaryText: { color: COLORS.text, fontSize: 16, fontWeight: "600" },
     pressed: { opacity: 0.75 },
 });

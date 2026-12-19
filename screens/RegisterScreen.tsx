@@ -1,17 +1,15 @@
 import { useState } from "react";
 import {
-    ActivityIndicator,
     Alert,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
     View,
 } from "react-native";
 
 import { useAuth } from "../contexts/AuthContext";
+import AuthLayout, {
+    AuthButton,
+    AuthDivider,
+    AuthField,
+} from "../components/auth/AuthLayout";
 
 interface Props {
     onLoginPress: () => void;
@@ -72,19 +70,15 @@ export default function RegisterScreen({ onLoginPress }: Props) {
     }
 
     return (
-        <KeyboardAvoidingView
-            style={styles.container}
-            behavior={Platform.OS === "ios" ? "padding" : undefined}
+        <AuthLayout
+            tagline="Join us!"
+            title="Create account"
+            subtitle="Get set up in less than a minute"
         >
-            <View style={styles.card}>
-                <Text style={styles.title}>Create Account</Text>
-                <Text style={styles.subtitle}>
-                    Register for Inventory & Waste Management
-                </Text>
-
-                <Text style={styles.label}>Full name</Text>
-                <TextInput
-                    style={styles.input}
+            <View style={{ gap: 16 }}>
+                <AuthField
+                    label="Full name"
+                    icon="person"
                     placeholder="Your name"
                     value={name}
                     onChangeText={setName}
@@ -92,10 +86,9 @@ export default function RegisterScreen({ onLoginPress }: Props) {
                     autoComplete="name"
                     editable={!submitting}
                 />
-
-                <Text style={styles.label}>Email</Text>
-                <TextInput
-                    style={styles.input}
+                <AuthField
+                    label="Email"
+                    icon="email"
                     placeholder="you@example.com"
                     value={email}
                     onChangeText={setEmail}
@@ -105,10 +98,9 @@ export default function RegisterScreen({ onLoginPress }: Props) {
                     autoComplete="email"
                     editable={!submitting}
                 />
-
-                <Text style={styles.label}>Password</Text>
-                <TextInput
-                    style={styles.input}
+                <AuthField
+                    label="Password"
+                    icon="lock"
                     placeholder="At least 8 characters"
                     value={password}
                     onChangeText={setPassword}
@@ -116,10 +108,9 @@ export default function RegisterScreen({ onLoginPress }: Props) {
                     autoComplete="new-password"
                     editable={!submitting}
                 />
-
-                <Text style={styles.label}>Confirm password</Text>
-                <TextInput
-                    style={styles.input}
+                <AuthField
+                    label="Confirm password"
+                    icon="check"
                     placeholder="Enter your password again"
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
@@ -127,83 +118,20 @@ export default function RegisterScreen({ onLoginPress }: Props) {
                     autoComplete="new-password"
                     editable={!submitting}
                 />
-
-                <Pressable
-                    style={[styles.button, submitting && styles.disabled]}
-                    onPress={handleRegister}
+                <AuthButton
+                    title="Create account"
+                    loading={submitting}
                     disabled={submitting}
-                >
-                    {submitting ? (
-                        <ActivityIndicator color="#FFFFFF" />
-                    ) : (
-                        <Text style={styles.buttonText}>Create Account</Text>
-                    )}
-                </Pressable>
-
-                <Pressable onPress={onLoginPress} disabled={submitting}>
-                    <Text style={styles.link}>Already have an account? Log in</Text>
-                </Pressable>
+                    onPress={handleRegister}
+                />
+                <AuthDivider label="Already have an account?" />
+                <AuthButton
+                    title="Log in instead"
+                    variant="secondary"
+                    disabled={submitting}
+                    onPress={onLoginPress}
+                />
             </View>
-        </KeyboardAvoidingView>
+        </AuthLayout>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#F3F5F7",
-        justifyContent: "center",
-        padding: 24,
-    },
-    card: {
-        backgroundColor: "#FFFFFF",
-        borderRadius: 16,
-        padding: 24,
-        gap: 10,
-    },
-    title: {
-        fontSize: 26,
-        fontWeight: "700",
-        color: "#203047",
-    },
-    subtitle: {
-        fontSize: 15,
-        color: "#687386",
-        marginBottom: 8,
-    },
-    label: {
-        fontSize: 14,
-        fontWeight: "600",
-        color: "#203047",
-    },
-    input: {
-        borderWidth: 1,
-        borderColor: "#D4DAE2",
-        borderRadius: 9,
-        paddingHorizontal: 12,
-        paddingVertical: 12,
-        fontSize: 16,
-        backgroundColor: "#FFFFFF",
-    },
-    button: {
-        backgroundColor: "#2457A7",
-        borderRadius: 9,
-        padding: 15,
-        alignItems: "center",
-        marginTop: 8,
-    },
-    disabled: {
-        opacity: 0.6,
-    },
-    buttonText: {
-        color: "#FFFFFF",
-        fontWeight: "700",
-        fontSize: 16,
-    },
-    link: {
-        color: "#2457A7",
-        textAlign: "center",
-        marginTop: 10,
-        fontSize: 14,
-    },
-});

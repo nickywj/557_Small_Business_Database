@@ -38,6 +38,7 @@ import {
     isValidDateString,
     todayString,
 } from "../utils/format";
+import { COLORS } from "../theme/colors";
 
 interface Props {
     onNavigate: (screen: ScreenName) => void;
@@ -231,7 +232,7 @@ export default function ProcessDeliveryScreen({ onNavigate }: Props) {
                     <View style={styles.section}>
                         <Text style={styles.label}>Supplier</Text>
                         {suppliersLoading ? (
-                            <ActivityIndicator color="#2457A7" style={styles.inlineStatus} />
+                            <ActivityIndicator color={COLORS.green} style={styles.inlineStatus} />
                         ) : suppliersError ? (
                             <View style={styles.inlineStatus}>
                                 <Text style={styles.errorText}>{suppliersError}</Text>
@@ -290,7 +291,7 @@ export default function ProcessDeliveryScreen({ onNavigate }: Props) {
                             value={receivedDate}
                             onChangeText={setReceivedDate}
                             placeholder="YYYY-MM-DD"
-                            placeholderTextColor="#8A94A6"
+                            placeholderTextColor={COLORS.placeholder}
                             autoCapitalize="none"
                             autoCorrect={false}
                             keyboardType="numbers-and-punctuation"
@@ -395,7 +396,7 @@ export default function ProcessDeliveryScreen({ onNavigate }: Props) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
     },
     flex: {
         flex: 1,
@@ -408,72 +409,72 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: "700",
-        color: "#203047",
+        color: COLORS.text,
     },
     subtitle: {
         fontSize: 15,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
     section: {
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 16,
         gap: 6,
     },
     sectionTitle: {
         fontSize: 18,
         fontWeight: "700",
-        color: "#203047",
+        color: COLORS.text,
         marginTop: 8,
     },
     label: {
         fontSize: 14,
         fontWeight: "600",
-        color: "#203047",
+        color: COLORS.text,
         marginTop: 4,
     },
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
     inputError: {
-        borderColor: "#B3261E",
+        borderColor: COLORS.danger,
     },
     picker: {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 13,
-        backgroundColor: "#FFFFFF",
+        backgroundColor: COLORS.field,
     },
     pickerText: {
         fontSize: 16,
-        color: "#203047",
+        color: COLORS.text,
     },
     placeholder: {
-        color: "#8A94A6",
+        color: COLORS.placeholder,
     },
     chevron: {
         fontSize: 12,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
     dropdown: {
         marginTop: 6,
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
         backgroundColor: "#FFFFFF",
     },
@@ -483,14 +484,14 @@ const styles = StyleSheet.create({
     },
     optionDivider: {
         borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: "#D4DAE2",
+        borderTopColor: COLORS.border,
     },
     optionActive: {
-        backgroundColor: "#EAF0FA",
+        backgroundColor: COLORS.greenSoft,
     },
     optionText: {
         fontSize: 16,
-        color: "#203047",
+        color: COLORS.text,
     },
     inlineStatus: {
         paddingVertical: 8,
@@ -498,7 +499,7 @@ const styles = StyleSheet.create({
     },
     empty: {
         fontSize: 15,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
     addRow: {
         flexDirection: "row",
@@ -509,13 +510,13 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         borderWidth: 1.5,
         borderStyle: "dashed",
-        borderColor: "#B8C1CE",
+        borderColor: COLORS.borderStrong,
     },
     plusCircle: {
         width: 36,
         height: 36,
         borderRadius: 18,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.green,
         alignItems: "center",
         justifyContent: "center",
     },
@@ -528,7 +529,7 @@ const styles = StyleSheet.create({
     addText: {
         fontSize: 16,
         fontWeight: "600",
-        color: "#2457A7",
+        color: COLORS.green,
     },
     footer: {
         marginTop: 16,
@@ -537,11 +538,11 @@ const styles = StyleSheet.create({
     total: {
         fontSize: 16,
         fontWeight: "600",
-        color: "#203047",
+        color: COLORS.text,
         textAlign: "right",
     },
     logButton: {
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 12,
         paddingVertical: 16,
         alignItems: "center",
@@ -555,17 +556,17 @@ const styles = StyleSheet.create({
         fontWeight: "700",
     },
     errorText: {
-        color: "#B3261E",
+        color: COLORS.danger,
         fontSize: 14,
     },
     link: {
-        color: "#2457A7",
+        color: COLORS.green,
         fontSize: 15,
         fontWeight: "600",
     },
     successBox: {
-        backgroundColor: "#E7F5EC",
-        borderColor: "#2E7D4F",
+        backgroundColor: COLORS.successSoft,
+        borderColor: COLORS.success,
         borderWidth: 1,
         borderRadius: 12,
         padding: 14,
@@ -574,15 +575,15 @@ const styles = StyleSheet.create({
     successTitle: {
         fontSize: 16,
         fontWeight: "700",
-        color: "#1E5C38",
+        color: COLORS.successText,
     },
     successText: {
         fontSize: 14,
-        color: "#1E5C38",
+        color: COLORS.successText,
     },
     dismiss: {
         marginTop: 6,
-        color: "#1E5C38",
+        color: COLORS.successText,
         fontWeight: "600",
         textAlign: "right",
     },

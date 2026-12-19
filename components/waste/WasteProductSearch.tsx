@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 
 import { useDebouncedSearch } from "../../hooks/useDebouncedSearch";
 import { searchWasteProducts } from "../../services/waste";
 import type { WasteProductOption } from "../../types/waste";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     selected: WasteProductOption | null;
@@ -48,7 +49,7 @@ export default function WasteProductSearch({
             <TextInput
                 style={[styles.input, hasError && styles.inputError]}
                 placeholder={placeholder}
-                placeholderTextColor="#8A94A6"
+                placeholderTextColor={COLORS.placeholder}
                 value={query}
                 onChangeText={setQuery}
                 autoCapitalize="none"
@@ -58,7 +59,7 @@ export default function WasteProductSearch({
             {query.trim().length > 0 && (
                 <View style={styles.dropdown}>
                     {loading && results.length === 0 ? (
-                        <ActivityIndicator style={styles.status} color="#2457A7" />
+                        <ActivityIndicator style={styles.status} color={COLORS.green} />
                     ) : error ? (
                         <Text style={[styles.status, styles.errorText]}>{error}</Text>
                     ) : results.length === 0 ? (
@@ -95,41 +96,41 @@ const styles = StyleSheet.create({
     flex: { flex: 1 },
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
-    inputError: { borderColor: "#B3261E" },
+    inputError: { borderColor: COLORS.danger },
     dropdown: {
         marginTop: 6,
         backgroundColor: "#FFFFFF",
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
     },
     option: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingVertical: 13, gap: 12 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D4DAE2" },
-    pressed: { backgroundColor: "#EAF0FA" },
-    optionName: { fontSize: 16, color: "#203047" },
-    status: { padding: 14, fontSize: 15, color: "#687386", textAlign: "center" },
-    errorText: { color: "#B3261E" },
+    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: COLORS.border },
+    pressed: { backgroundColor: COLORS.greenSoft },
+    optionName: { fontSize: 16, color: COLORS.text },
+    status: { padding: 14, fontSize: 15, color: COLORS.secondaryText, textAlign: "center" },
+    errorText: { color: COLORS.danger },
     selected: {
         flexDirection: "row",
         alignItems: "center",
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
         paddingHorizontal: 14,
         paddingVertical: 10,
         gap: 12,
     },
-    selectedName: { fontSize: 16, fontWeight: "600", color: "#203047" },
-    meta: { fontSize: 13, color: "#687386" },
-    link: { color: "#2457A7", fontSize: 15, fontWeight: "600" },
+    selectedName: { fontSize: 16, fontWeight: "600", color: COLORS.text },
+    meta: { fontSize: 13, color: COLORS.secondaryText },
+    link: { color: COLORS.green, fontSize: 15, fontWeight: "600" },
 });

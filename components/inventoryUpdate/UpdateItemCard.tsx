@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { DraftInventoryUpdate } from "../../types/inventoryUpdate";
 import { formatQuantity, formatStockLevel } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     item: DraftInventoryUpdate;
@@ -51,18 +52,18 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 14,
         gap: 4,
     },
-    name: { fontSize: 16, fontWeight: "700", color: "#203047" },
-    line: { fontSize: 15, color: "#687386" },
-    arrow: { color: "#8A94A6" },
-    newQty: { fontWeight: "700", color: "#2457A7" },
-    change: { fontSize: 13, color: "#2E7D4F" },
-    down: { color: "#B3261E" },
+    name: { fontSize: 16, fontWeight: "700", color: COLORS.text },
+    line: { fontSize: 15, color: COLORS.secondaryText },
+    arrow: { color: COLORS.placeholder },
+    newQty: { fontWeight: "700", color: COLORS.green },
+    change: { fontSize: 13, color: COLORS.success },
+    down: { color: COLORS.danger },
     actions: { flexDirection: "row", justifyContent: "flex-end", gap: 20, marginTop: 6 },
-    action: { fontSize: 15, fontWeight: "600", color: "#2457A7" },
-    remove: { color: "#B3261E" },
+    action: { fontSize: 15, fontWeight: "600", color: COLORS.green },
+    remove: { color: COLORS.danger },
     disabled: { opacity: 0.4 },
 });

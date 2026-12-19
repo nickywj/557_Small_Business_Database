@@ -12,6 +12,7 @@ import { useInventorySearch } from "../../hooks/useInventorySearch";
 import type { InventorySearchResult } from "../../types/inventory";
 import type { DraftInventoryUpdate } from "../../types/inventoryUpdate";
 import { formatQuantity, parseAmount } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     initial?: DraftInventoryUpdate; // set when editing a saved item
@@ -96,7 +97,7 @@ export default function UpdateItemForm({
                     <TextInput
                         style={[styles.input, productError && styles.inputError]}
                         placeholder="Search inventory items"
-                        placeholderTextColor="#8A94A6"
+                        placeholderTextColor={COLORS.placeholder}
                         value={query}
                         onChangeText={setQuery}
                         autoCapitalize="none"
@@ -106,7 +107,7 @@ export default function UpdateItemForm({
                     {query.trim().length > 0 && (
                         <View style={styles.dropdown}>
                             {loading && results.length === 0 ? (
-                                <ActivityIndicator style={styles.status} color="#2457A7" />
+                                <ActivityIndicator style={styles.status} color={COLORS.green} />
                             ) : error ? (
                                 <Text style={[styles.status, styles.errorText]}>{error}</Text>
                             ) : results.length === 0 ? (
@@ -148,7 +149,7 @@ export default function UpdateItemForm({
                     outOfStock && styles.inputDisabled,
                 ]}
                 placeholder="0"
-                placeholderTextColor="#8A94A6"
+                placeholderTextColor={COLORS.placeholder}
                 value={outOfStock ? "0" : quantity}
                 onChangeText={(text) => {
                     setQuantity(text);
@@ -212,24 +213,24 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#2457A7",
+        borderColor: COLORS.green,
         padding: 16,
         gap: 6,
     },
-    cardTitle: { fontSize: 17, fontWeight: "700", color: "#203047", marginBottom: 4 },
-    label: { fontSize: 14, fontWeight: "600", color: "#203047", marginTop: 8 },
+    cardTitle: { fontSize: 17, fontWeight: "700", color: COLORS.text, marginBottom: 4 },
+    label: { fontSize: 14, fontWeight: "600", color: COLORS.text, marginTop: 8 },
     input: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
         fontSize: 16,
-        backgroundColor: "#FFFFFF",
-        color: "#203047",
+        backgroundColor: COLORS.field,
+        color: COLORS.text,
     },
-    inputError: { borderColor: "#B3261E" },
-    inputDisabled: { backgroundColor: "#F3F5F7", color: "#8A94A6" },
+    inputError: { borderColor: COLORS.danger },
+    inputDisabled: { backgroundColor: COLORS.background, color: COLORS.placeholder },
     outToggle: {
         flexDirection: "row",
         alignItems: "center",
@@ -239,30 +240,30 @@ const styles = StyleSheet.create({
         paddingHorizontal: 12,
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
     },
-    outToggleOn: { borderColor: "#B3261E", backgroundColor: "#FBEDEC" },
+    outToggleOn: { borderColor: COLORS.danger, backgroundColor: COLORS.dangerWash },
     checkbox: {
         width: 22,
         height: 22,
         borderRadius: 5,
         borderWidth: 2,
-        borderColor: "#8A94A6",
+        borderColor: COLORS.placeholder,
         alignItems: "center",
         justifyContent: "center",
     },
-    checkboxOn: { borderColor: "#B3261E", backgroundColor: "#B3261E" },
+    checkboxOn: { borderColor: COLORS.danger, backgroundColor: COLORS.danger },
     checkmark: { color: "#FFFFFF", fontSize: 14, fontWeight: "800", lineHeight: 16 },
-    outText: { fontSize: 15, color: "#203047", fontWeight: "600" },
-    outTextOn: { color: "#B3261E" },
-    fieldError: { color: "#B3261E", fontSize: 13 },
-    hint: { color: "#687386", fontSize: 13 },
+    outText: { fontSize: 15, color: COLORS.text, fontWeight: "600" },
+    outTextOn: { color: COLORS.danger },
+    fieldError: { color: COLORS.danger, fontSize: 13 },
+    hint: { color: COLORS.secondaryText, fontSize: 13 },
     dropdown: {
         marginTop: 6,
         backgroundColor: "#FFFFFF",
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         overflow: "hidden",
     },
     option: {
@@ -272,30 +273,30 @@ const styles = StyleSheet.create({
         paddingVertical: 13,
         gap: 12,
     },
-    optionDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D4DAE2" },
-    optionPressed: { backgroundColor: "#EAF0FA" },
-    optionName: { fontSize: 16, color: "#203047" },
-    optionQty: { fontSize: 15, fontWeight: "700", color: "#2457A7" },
-    status: { padding: 14, fontSize: 15, color: "#687386", textAlign: "center" },
-    errorText: { color: "#B3261E" },
+    optionDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: COLORS.border },
+    optionPressed: { backgroundColor: COLORS.greenSoft },
+    optionName: { fontSize: 16, color: COLORS.text },
+    optionQty: { fontSize: 15, fontWeight: "700", color: COLORS.green },
+    status: { padding: 14, fontSize: 15, color: COLORS.secondaryText, textAlign: "center" },
+    errorText: { color: COLORS.danger },
     selected: {
         flexDirection: "row",
         alignItems: "center",
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
         paddingHorizontal: 14,
         paddingVertical: 10,
         gap: 12,
     },
-    selectedName: { fontSize: 16, fontWeight: "600", color: "#203047" },
-    meta: { fontSize: 13, color: "#687386" },
-    link: { color: "#2457A7", fontSize: 15, fontWeight: "600" },
+    selectedName: { fontSize: 16, fontWeight: "600", color: COLORS.text },
+    meta: { fontSize: 13, color: COLORS.secondaryText },
+    link: { color: COLORS.green, fontSize: 15, fontWeight: "600" },
     actions: { flexDirection: "row", gap: 12, marginTop: 14 },
     primaryButton: {
         flex: 1,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
@@ -304,12 +305,12 @@ const styles = StyleSheet.create({
     secondaryButton: {
         flex: 1,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
         backgroundColor: "#FFFFFF",
     },
-    secondaryText: { color: "#203047", fontSize: 16, fontWeight: "600" },
+    secondaryText: { color: COLORS.text, fontSize: 16, fontWeight: "600" },
     pressed: { opacity: 0.75 },
 });

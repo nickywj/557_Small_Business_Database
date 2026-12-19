@@ -75,14 +75,17 @@ for backend development.
 
 Create a `.env` file in the root folder of your project.
 
-Add the following environment variable:
+Add the following environment variable. The app reads this value for account
+registration, sign-in, and all other API requests:
 
 ```dotenv
 EXPO_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
 This is the local development URL for the FastAPI backend when the
-frontend and backend are running on the same computer.
+frontend and backend are running on the same computer. On a physical phone,
+use the computer's local network IP address instead of `127.0.0.1`, and make
+sure the backend is reachable from the phone.
 
 > **Note:** If you are running the frontend on a physical phone,
 > replace `127.0.0.1` with the local IP address of the computer

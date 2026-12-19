@@ -19,6 +19,7 @@ import {
 } from "../../services/inventoryUpdates";
 import type { InventoryUpdateRequest } from "../../types/inventoryUpdate";
 import { formatQuantity, formatStockLevel } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     onViewLowStock: () => void;
@@ -131,7 +132,7 @@ export default function InventoryUpdateRequests({ onViewLowStock }: Props) {
             {error && <Text style={styles.errorText}>{error}</Text>}
 
             {loading && requests.length === 0 ? (
-                <ActivityIndicator color="#2457A7" style={styles.status} />
+                <ActivityIndicator color={COLORS.green} style={styles.status} />
             ) : requests.length === 0 ? (
                 <Text style={styles.empty}>No pending requests.</Text>
             ) : (
@@ -192,36 +193,36 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 16,
         gap: 10,
     },
     header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-    title: { fontSize: 18, fontWeight: "700", color: "#203047", flex: 1 },
-    link: { color: "#2457A7", fontSize: 15, fontWeight: "600" },
+    title: { fontSize: 18, fontWeight: "700", color: COLORS.text, flex: 1 },
+    link: { color: COLORS.green, fontSize: 15, fontWeight: "600" },
     status: { paddingVertical: 12 },
-    empty: { fontSize: 15, color: "#687386" },
-    errorText: { color: "#B3261E", fontSize: 14 },
-    notice: { backgroundColor: "#E7F5EC", borderRadius: 10, padding: 10, gap: 4 },
-    noticeText: { color: "#1E5C38", fontSize: 14 },
-    noticeLink: { color: "#2457A7", fontSize: 14, fontWeight: "700" },
+    empty: { fontSize: 15, color: COLORS.secondaryText },
+    errorText: { color: COLORS.danger, fontSize: 14 },
+    notice: { backgroundColor: COLORS.successSoft, borderRadius: 10, padding: 10, gap: 4 },
+    noticeText: { color: COLORS.successText, fontSize: 14 },
+    noticeLink: { color: COLORS.green, fontSize: 14, fontWeight: "700" },
     card: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         padding: 12,
         gap: 3,
     },
-    product: { fontSize: 16, fontWeight: "700", color: "#203047" },
-    qty: { fontSize: 15, color: "#687386" },
-    arrow: { color: "#8A94A6" },
-    newQty: { fontWeight: "700", color: "#2457A7" },
-    meta: { fontSize: 13, color: "#687386" },
-    warning: { fontSize: 13, color: "#B3261E", fontWeight: "600" },
+    product: { fontSize: 16, fontWeight: "700", color: COLORS.text },
+    qty: { fontSize: 15, color: COLORS.secondaryText },
+    arrow: { color: COLORS.placeholder },
+    newQty: { fontWeight: "700", color: COLORS.green },
+    meta: { fontSize: 13, color: COLORS.secondaryText },
+    warning: { fontSize: 13, color: COLORS.danger, fontWeight: "600" },
     actions: { flexDirection: "row", gap: 10, marginTop: 8 },
     approveButton: {
         flex: 1,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 10,
         paddingVertical: 11,
         alignItems: "center",
@@ -230,11 +231,11 @@ const styles = StyleSheet.create({
     denyButton: {
         flex: 1,
         borderWidth: 1,
-        borderColor: "#B3261E",
+        borderColor: COLORS.danger,
         borderRadius: 10,
         paddingVertical: 11,
         alignItems: "center",
     },
-    denyText: { color: "#B3261E", fontSize: 15, fontWeight: "700" },
+    denyText: { color: COLORS.danger, fontSize: 15, fontWeight: "700" },
     pressed: { opacity: 0.6 },
 });

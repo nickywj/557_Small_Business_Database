@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { addDays, todayString, toDateString } from "../../utils/format";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     visible: boolean;
@@ -183,16 +184,16 @@ const styles = StyleSheet.create({
     presets: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
     chip: {
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 999,
         paddingHorizontal: 12,
         paddingVertical: 6,
     },
-    chipText: { fontSize: 13, color: "#2457A7", fontWeight: "600" },
+    chipText: { fontSize: 13, color: COLORS.green, fontWeight: "600" },
     monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-    monthTitle: { fontSize: 17, fontWeight: "700", color: "#203047" },
-    nav: { fontSize: 28, color: "#2457A7", paddingHorizontal: 10 },
-    navDisabled: { color: "#D4DAE2" },
+    monthTitle: { fontSize: 17, fontWeight: "700", color: COLORS.text },
+    nav: { fontSize: 28, color: COLORS.green, paddingHorizontal: 10 },
+    navDisabled: { color: COLORS.border },
     grid: { flexDirection: "row", flexWrap: "wrap" },
     cell: {
         width: `${100 / 7}%`,
@@ -200,18 +201,18 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
     },
-    weekday: { fontSize: 12, color: "#687386", fontWeight: "700", textAlignVertical: "center", textAlign: "center" },
-    inRange: { backgroundColor: "#EAF0FA" },
-    edge: { backgroundColor: "#2457A7", borderRadius: 999 },
-    dayText: { fontSize: 15, color: "#203047" },
-    todayText: { fontWeight: "800", color: "#2457A7" },
+    weekday: { fontSize: 12, color: COLORS.secondaryText, fontWeight: "700", textAlignVertical: "center", textAlign: "center" },
+    inRange: { backgroundColor: COLORS.greenSoft },
+    edge: { backgroundColor: COLORS.green, borderRadius: 999 },
+    dayText: { fontSize: 15, color: COLORS.text },
+    todayText: { fontWeight: "800", color: COLORS.green },
     edgeText: { color: "#FFFFFF", fontWeight: "700" },
     futureText: { color: "#C9CFD8" },
-    help: { fontSize: 13, color: "#687386", textAlign: "center" },
+    help: { fontSize: 13, color: COLORS.secondaryText, textAlign: "center" },
     actions: { flexDirection: "row", gap: 12 },
     primary: {
         flex: 1,
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.orange,
         borderRadius: 10,
         paddingVertical: 12,
         alignItems: "center",
@@ -220,11 +221,11 @@ const styles = StyleSheet.create({
     secondary: {
         flex: 1,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingVertical: 12,
         alignItems: "center",
     },
-    secondaryText: { color: "#203047", fontSize: 16, fontWeight: "600" },
+    secondaryText: { color: COLORS.text, fontSize: 16, fontWeight: "600" },
     disabled: { opacity: 0.5 },
 });

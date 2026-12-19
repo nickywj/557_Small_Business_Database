@@ -1,17 +1,15 @@
 import { useState } from "react";
 import {
-    ActivityIndicator,
     Alert,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
     View,
 } from "react-native";
 
 import { useAuth } from "../contexts/AuthContext";
+import AuthLayout, {
+    AuthButton,
+    AuthDivider,
+    AuthField,
+} from "../components/auth/AuthLayout";
 
 interface Props {
     onRegisterPress: () => void;
@@ -47,17 +45,15 @@ export default function LoginScreen({ onRegisterPress }: Props) {
     }
 
     return (
-        <KeyboardAvoidingView
-            style={styles.container}
-            behavior={Platform.OS === "ios" ? "padding" : undefined}
+        <AuthLayout
+            tagline="Track your inventory with ease"
+            title="Welcome back"
+            subtitle="Sign in to your account"
         >
-            <View style={styles.card}>
-                <Text style={styles.title}>Inventory & Waste Management</Text>
-                <Text style={styles.subtitle}>Sign in to your account</Text>
-
-                <Text style={styles.label}>Email</Text>
-                <TextInput
-                    style={styles.input}
+            <View style={{ gap: 17 }}>
+                <AuthField
+                    label="Email"
+                    icon="email"
                     placeholder="you@example.com"
                     value={email}
                     onChangeText={setEmail}
@@ -67,10 +63,9 @@ export default function LoginScreen({ onRegisterPress }: Props) {
                     autoComplete="email"
                     editable={!submitting}
                 />
-
-                <Text style={styles.label}>Password</Text>
-                <TextInput
-                    style={styles.input}
+                <AuthField
+                    label="Password"
+                    icon="lock"
                     placeholder="Enter your password"
                     value={password}
                     onChangeText={setPassword}
@@ -78,85 +73,20 @@ export default function LoginScreen({ onRegisterPress }: Props) {
                     autoComplete="current-password"
                     editable={!submitting}
                 />
-
-                <Pressable
-                    style={[styles.button, submitting && styles.disabled]}
-                    onPress={handleLogin}
+                <AuthButton
+                    title="Log In"
+                    loading={submitting}
                     disabled={submitting}
-                >
-                    {submitting ? (
-                        <ActivityIndicator color="#FFFFFF" />
-                    ) : (
-                        <Text style={styles.buttonText}>Log In</Text>
-                    )}
-                </Pressable>
-
-                <Pressable onPress={onRegisterPress} disabled={submitting}>
-                    <Text style={styles.link}>
-                        Don't have an account? Register
-                    </Text>
-                </Pressable>
+                    onPress={handleLogin}
+                />
+                <AuthDivider label="New here?" />
+                <AuthButton
+                    title="Create an account"
+                    variant="secondary"
+                    disabled={submitting}
+                    onPress={onRegisterPress}
+                />
             </View>
-        </KeyboardAvoidingView>
+        </AuthLayout>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#F3F5F7",
-        justifyContent: "center",
-        padding: 24,
-    },
-    card: {
-        backgroundColor: "#FFFFFF",
-        borderRadius: 16,
-        padding: 24,
-        gap: 12,
-    },
-    title: {
-        fontSize: 25,
-        fontWeight: "700",
-        color: "#203047",
-    },
-    subtitle: {
-        fontSize: 16,
-        color: "#687386",
-        marginBottom: 12,
-    },
-    label: {
-        fontSize: 14,
-        fontWeight: "600",
-        color: "#203047",
-    },
-    input: {
-        borderWidth: 1,
-        borderColor: "#D4DAE2",
-        borderRadius: 9,
-        paddingHorizontal: 12,
-        paddingVertical: 13,
-        fontSize: 16,
-        backgroundColor: "#FFFFFF",
-    },
-    button: {
-        backgroundColor: "#2457A7",
-        borderRadius: 9,
-        padding: 15,
-        alignItems: "center",
-        marginTop: 8,
-    },
-    disabled: {
-        opacity: 0.6,
-    },
-    buttonText: {
-        color: "#FFFFFF",
-        fontWeight: "700",
-        fontSize: 16,
-    },
-    link: {
-        color: "#2457A7",
-        textAlign: "center",
-        marginTop: 12,
-        fontSize: 14,
-    },
-});

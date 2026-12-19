@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { COLORS } from "../../theme/colors";
 
 export interface DropdownOption<V> {
     value: V;
@@ -78,25 +79,25 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         gap: 8,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 12,
-        backgroundColor: "#FFFFFF",
+        backgroundColor: COLORS.field,
     },
-    fieldStatic: { backgroundColor: "#F3F5F7" },
-    text: { flexShrink: 1, fontSize: 16, color: "#203047" },
-    placeholder: { color: "#8A94A6" },
-    chevron: { fontSize: 11, color: "#687386" },
+    fieldStatic: { backgroundColor: COLORS.background },
+    text: { flexShrink: 1, fontSize: 16, color: COLORS.text },
+    placeholder: { color: COLORS.placeholder },
+    chevron: { fontSize: 11, color: COLORS.secondaryText },
     list: {
         marginTop: 6,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         borderRadius: 10,
         overflow: "hidden",
         backgroundColor: "#FFFFFF",
     },
     option: { paddingHorizontal: 14, paddingVertical: 12 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: "#D4DAE2" },
-    active: { backgroundColor: "#EAF0FA" },
+    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: COLORS.border },
+    active: { backgroundColor: COLORS.greenSoft },
 });

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { DraftWasteItem } from "../../types/waste";
 import { convertedHint, enteredUnitLabel } from "../../utils/waste";
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     item: DraftWasteItem;
@@ -41,16 +42,16 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#D4DAE2",
+        borderColor: COLORS.border,
         padding: 14,
         gap: 4,
     },
     top: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-    name: { flex: 1, fontSize: 16, fontWeight: "700", color: "#203047" },
-    qty: { fontSize: 16, fontWeight: "700", color: "#B3261E" },
-    meta: { fontSize: 14, color: "#687386" },
+    name: { flex: 1, fontSize: 16, fontWeight: "700", color: COLORS.text },
+    qty: { fontSize: 16, fontWeight: "700", color: COLORS.danger },
+    meta: { fontSize: 14, color: COLORS.secondaryText },
     actions: { flexDirection: "row", justifyContent: "flex-end", gap: 20, marginTop: 6 },
-    action: { fontSize: 15, fontWeight: "600", color: "#2457A7" },
-    remove: { color: "#B3261E" },
+    action: { fontSize: 15, fontWeight: "600", color: COLORS.green },
+    remove: { color: COLORS.danger },
     disabled: { opacity: 0.4 },
 });

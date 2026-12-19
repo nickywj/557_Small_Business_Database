@@ -1,5 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { COLORS } from "../../theme/colors";
 
 interface Props {
     onMenuPress: () => void;
@@ -22,7 +24,16 @@ export default function AppHeader({ onMenuPress }: Props) {
                 <View style={styles.line} />
             </Pressable>
 
-            <Text style={styles.title}>Stock86</Text>
+            <View style={styles.brand}>
+                <Image
+                    source={require("../../assets/stockleaf-brand.jpg")}
+                    style={styles.brandImage}
+                    resizeMode="cover"
+                    accessible
+                    accessibilityLabel="Stockleaf leaf pattern"
+                />
+                <Text style={styles.title}>Stockleaf</Text>
+            </View>
 
             {/* Same width as the menu button so the title stays centered. */}
             <View style={styles.menuButton} />
@@ -32,7 +43,7 @@ export default function AppHeader({ onMenuPress }: Props) {
 
 const styles = StyleSheet.create({
     banner: {
-        backgroundColor: "#2457A7",
+        backgroundColor: COLORS.dark,
         paddingBottom: 12,
         paddingHorizontal: 16,
         flexDirection: "row",
@@ -44,6 +55,18 @@ const styles = StyleSheet.create({
         height: 40,
         justifyContent: "center",
         gap: 5,
+    },
+    brand: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 9,
+    },
+    brandImage: {
+        width: 30,
+        height: 30,
+        borderRadius: 9,
+        borderWidth: 1,
+        borderColor: COLORS.logoBorder,
     },
     line: {
         width: 24,

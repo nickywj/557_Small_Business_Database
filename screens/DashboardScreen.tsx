@@ -10,6 +10,7 @@ import SideMenu from "../components/dashboard/SideMenu";
 import { useAuth } from "../contexts/AuthContext";
 import type { ScreenName } from "../types/navigation";
 import { isManager } from "../utils/roles";
+import { COLORS } from "../theme/colors";
 
 interface Props {
     onNavigate: (screen: ScreenName) => void;
@@ -24,7 +25,7 @@ export default function DashboardScreen({ onNavigate }: Props) {
 
     return (
         <View style={styles.screen}>
-            {/* Light icons because the banner is dark blue. */}
+            {/* Light icons for the dark brand header. */}
             <StatusBar style="light" />
             <AppHeader onMenuPress={openMenu} />
 
@@ -65,7 +66,7 @@ export default function DashboardScreen({ onNavigate }: Props) {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
-        backgroundColor: "#F3F5F7",
+        backgroundColor: COLORS.background,
     },
     content: {
         padding: 16,
@@ -76,13 +77,13 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         borderWidth: 1.5,
         borderStyle: "dashed",
-        borderColor: "#B8C1CE",
+        borderColor: COLORS.borderStrong,
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
     },
     featuresText: {
         fontSize: 16,
-        color: "#687386",
+        color: COLORS.secondaryText,
     },
 });

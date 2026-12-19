@@ -1,10 +1,16 @@
-const API_BASE_URL = "https://tremor-hungrily-democracy.ngrok-free.dev";
+const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
 
 export async function apiRequest<T>(
     path: string,
     options: RequestInit = {},
     token?: string
 ): Promise<T> {
+    if (!API_BASE_URL) {
+        throw new Error(
+            "API URL is not configured. Set EXPO_PUBLIC_API_URL in the project root .env file."
+        );
+    }
+
     let response: Response;
 
     try {

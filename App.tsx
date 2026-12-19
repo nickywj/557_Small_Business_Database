@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
@@ -14,6 +14,7 @@ import UpdateInventoryScreen from "./screens/UpdateInventoryScreen";
 import WasteManagerScreen from "./screens/WasteManagerScreen";
 import { MANAGER_ONLY_SCREENS, type ScreenName } from "./types/navigation";
 import { isManager } from "./utils/roles";
+import { COLORS } from "./theme/colors";
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -27,36 +28,56 @@ function AppContent() {
 
   if (loading) {
     return (
-      <View style={styles.loading}>
-        <ActivityIndicator size="large" color="#2457A7" />
-        <Text style={styles.loadingText}>Checking session...</Text>
-      </View>
+      <>
+        <StatusBar style="dark" />
+        <View style={styles.loading}>
+          <ActivityIndicator size="large" color={COLORS.green} />
+          <Text style={styles.loadingText}>Checking session...</Text>
+        </View>
+      </>
     );
   }
 
   if (user) {
     // Manager/owner-only screens fall back to the dashboard for employees.
     const allowed = isManager(user) || !MANAGER_ONLY_SCREENS.includes(screen);
+    let activeScreen: ReactNode;
     switch (allowed ? screen : "dashboard") {
       case "updateInventory":
-        return <UpdateInventoryScreen onNavigate={setScreen} />;
+        activeScreen = <UpdateInventoryScreen onNavigate={setScreen} />;
+        break;
       case "processDelivery":
-        return <ProcessDeliveryScreen onNavigate={setScreen} />;
+        activeScreen = <ProcessDeliveryScreen onNavigate={setScreen} />;
+        break;
       case "lowStock":
-        return <LowStockScreen onNavigate={setScreen} />;
+        activeScreen = <LowStockScreen onNavigate={setScreen} />;
+        break;
       case "enterWaste":
-        return <LogWasteScreen onNavigate={setScreen} />;
+        activeScreen = <LogWasteScreen onNavigate={setScreen} />;
+        break;
       case "wasteManager":
-        return <WasteManagerScreen onNavigate={setScreen} />;
+        activeScreen = <WasteManagerScreen onNavigate={setScreen} />;
+        break;
       default:
-        return <DashboardScreen onNavigate={setScreen} />;
+        activeScreen = <DashboardScreen onNavigate={setScreen} />;
     }
+    return (
+      <>
+        <StatusBar style="dark" />
+        {activeScreen}
+      </>
+    );
   }
 
-  return showRegister ? (
-    <RegisterScreen onLoginPress={() => setShowRegister(false)} />
-  ) : (
-    <LoginScreen onRegisterPress={() => setShowRegister(true)} />
+  return (
+    <>
+      <StatusBar style="light" />
+      {showRegister ? (
+        <RegisterScreen onLoginPress={() => setShowRegister(false)} />
+      ) : (
+        <LoginScreen onRegisterPress={() => setShowRegister(true)} />
+      )}
+    </>
   );
 }
 
@@ -64,7 +85,6 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <StatusBar style="dark" />
         <AppContent />
       </AuthProvider>
     </SafeAreaProvider>
@@ -76,11 +96,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#F3F5F7",
+    backgroundColor: COLORS.background,
     gap: 12,
   },
   loadingText: {
     fontSize: 16,
-    color: "#687386",
+    color: COLORS.secondaryText,
   },
 });
