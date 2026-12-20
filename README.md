@@ -36,14 +36,16 @@ npm ci
 
 Download Expo Go to your phone.
 
-You need to be a member of the **Databases Project** organization on [expo.dev](expo.dev).
+You need to create an account to be able to use the front end.
+
+Optionally, you can view the **Databases Project** organization on [expo.dev](expo.dev).
 You should have recieved an invite to your uwm email. Register with expo, and
 click [this link](expo.dev/accounts/databases-project) to see if you have access. 
 
 
 If not, reach out to any member of the team to resolve the issue.
 
-Once you're in, you should have access to a project called **Inventory & Waste Management**.
+Once you're in, you can view a project called **Inventory & Waste Management**.
 
 ### Run the Frontend
 
